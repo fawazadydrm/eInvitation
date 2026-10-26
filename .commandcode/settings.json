@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node --version)",
+      "Shell(npm:*)",
+      "Shell(node tmp-gen-audio.mjs)",
+      "Shell(del:*)",
+      "Shell(if:*)",
+      "Shell(else:*)",
+      "Shell(dir:*)",
+      "Shell(findstr:*)",
+      "Shell(curl -s -o NUL -w \"HTTP %{http_code} in %{time_total}s\" http://localhost:3000/)",
+      "Shell(curl -s http://localhost:3000/)",
+      "Shell(type:*)",
+      "Shell(git status --short 2>nul & echo --- FILES --- & dir /b /s src public supabase *.json *.mjs *.ts *.md 2>nul | findstr /v /i \"node_modules .next\")",
+      "Shell(docker:*)",
+      "Shell(psql:*)",
+      "Shell(agent-browser:*)",
+      "Shell(node -p \"require('./node_modules/tailwindcss/package.json').version\")",
+      "powershell",
+      "Shell(node -e \"const fs=require('fs'),p=require('path');let hits=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())walk(f);else if(f.endsWith('.js')){const s=fs.readFileSync(f,'utf8');if(s.includes('Hendi'))hits.push(p.relative('.next',f)+' -> ok');}}};walk('.next/static');console.log(hits.length?hits.join('\\n'):'Hendi NOT FOUND in chunks');\")",
+      "Shell(curl -s -i http://localhost:3000/api/health)",
+      "Shell(curl -s -i --max-time 40 http://localhost:3000/api/health)",
+      "Shell(curl -s -o NUL -w \"halaman undangan: HTTP %{http_code}\" http://localhost:3000/)",
+      "Shell(echo:*)",
+      "Shell(node -e JSON.parse(require('fs').readFileSync('vercel.json','utf8'));console.log('vercel.json valid') echo --- build --- call npm run typecheck)",
+      "Shell(call:*)",
+      "Shell(node -e \"JSON.parse(require('fs').readFileSync('vercel.json','utf8'));console.log('vercel.json valid JSON')\")",
+      "Shell(curl -s -o NUL -w page: HTTP %{http_code}\\n http://localhost:3000/)",
+      "Shell(curl -s -w \\nhealth: HTTP %{http_code}\\n http://localhost:3000/api/health)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

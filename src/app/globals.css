@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* ------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    /* Prevent horizontal scroll from the decorative blurred blobs. */
+    overflow-x: hidden;
+  }
+
+  /* Elegant default for headings. */
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
+  /* Slim, gold-tinted scrollbar for the wish list. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.6) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(212, 175, 55, 0.6);
+    border-radius: 9999px;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/*  Reusable component classes                                                */
+/* ------------------------------------------------------------------------- */
+@layer components {
+  /* Centered, padded page section. */
+  .section {
+    @apply relative mx-auto w-full max-w-content px-5 py-16 sm:px-8 sm:py-20;
+  }
+
+  /* Small uppercase gold label used above section titles. */
+  .eyebrow {
+    @apply text-[0.7rem] font-medium uppercase tracking-ultra-wide text-gold-dark;
+  }
+
+  /* Primary filled / outline buttons. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           text-sm font-medium tracking-wide transition-all duration-300
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-gold
+           focus-visible:ring-offset-2 focus-visible:ring-offset-cream
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-forest text-cream hover:bg-forest-light hover:shadow-lg hover:shadow-forest/20;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-forest-dark hover:bg-gold-light hover:shadow-lg hover:shadow-gold/30;
+  }
+  .btn-outline {
+    @apply btn border border-forest/25 bg-transparent text-forest hover:border-forest hover:bg-forest/5;
+  }
+
+  /* Card surface. */
+  .card {
+    @apply rounded-2xl border border-forest/10 bg-white/80 p-6 shadow-sm backdrop-blur;
+  }
+
+  /* Form controls (inputs, textareas, selects). */
+  .input {
+    @apply w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-sm
+           text-charcoal placeholder:text-charcoal/35
+           transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25;
+  }
+
+  /* Thin gold divider with a diamond in the middle. */
+  .divider {
+    @apply flex items-center justify-center gap-3 text-gold;
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    @apply h-px w-12 bg-gold/50;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/*  Utilities                                                                 */
+/* ------------------------------------------------------------------------- */
+@layer utilities {
+  /* Soft paper texture using layered radial gradients (no image request). */
+  .bg-paper {
+    background-image:
+      radial-gradient(rgba(44, 62, 53, 0.035) 1px, transparent 1px),
+      radial-gradient(rgba(44, 62, 53, 0.03) 1px, transparent 1px);
+    background-size: 22px 22px, 22px 22px;
+    background-position: 0 0, 11px 11px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
