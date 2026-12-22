@@ -45,14 +45,15 @@ npm run typecheck && npm run lint && npm run build
 1. Buat project baru di [supabase.com](https://supabase.com) → **New project**.
    - **Region: Singapore** — paling dekat, paling cepat diakses dari Indonesia.
    - Simpan **Database Password** yang diberikan.
-   HendiWedding11
 2. Buka **SQL Editor** → **New query**.
 3. Copy-paste seluruh isi `supabase/migrations/0001_init.sql` → **Run**.
    Harus selesai tanpa error. Ini membuat tabel `guests`, `rsvp`, `wishes`,
    dua view rekap, tiga fungsi RPC, dan policy RLS-nya.
 4. Buka **Project Settings → API**, catat dua nilai:
    - `Project URL` → untuk `NEXT_PUBLIC_SUPABASE_URL`
+   https://dqwqxewpksmongofqpzd.supabase.co
    - `anon` `public` key → untuk `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxd3F4ZXdwa3Ntb25nb2ZxcHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5OTAyMjYsImV4cCI6MjEwODU2NjIyNn0.DgLGNnpJUPzjJDNxbiGkgyFWazYruEutUgPgBLhbLFE
 
 > `anon key` memang untuk publik. Yang menjaga data adalah RLS + RPC, bukan
 > kerahasiaan key ini.
