@@ -17,9 +17,8 @@ kalau tidak diganti, tamu akan melihat data yang salah.
 
 | Status | Yang perlu diisi (kosong = bagiannya tersembunyi) |
 | --- | --- |
-| ⚠️ | `bankAccounts[]`, `eWallets[]`, `giftAddress.address` |
+| ⚠️ | `eWallets[]`, `giftAddress.address` (opsional) |
 | ⚠️ | `contact.whatsapp` |
-| ⚠️ | `loveStory[]` |
 | ⚠️ | `couple.*.instagram` (opsional) |
 | ⚠️ | `public/audio/background.wav` — masih file senyap 3 detik |
 

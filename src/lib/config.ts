@@ -93,13 +93,51 @@ export const countdownTarget = mainEvent.start;
  * Selama kosong, bagiannya tidak ditampilkan ke tamu.
  */
 
-// Contoh: { year: "2019", title: "Pertemuan Pertama", description: "..." }
-export const loveStory: StoryMilestone[] = [];
+/** Kalimat pembuka (di bawah judul) dan penutup (di bawah timeline). */
+export const loveStoryIntro =
+  "Who would have thought that a story we once refused to begin would turn into a lifetime we choose to share?";
+
+export const loveStoryOutro = {
+  reflection:
+    "Ternyata, seseorang yang dulu tak pernah kami bayangkan justru menjadi seseorang yang paling kami syukuri kehadirannya.",
+  closing: "From two hearts that once said no, to two hearts choosing forever. 🤍",
+};
+
+export const loveStory: StoryMilestone[] = [
+  {
+    year: "2024",
+    title: "Sempat Menolak",
+    description:
+      "Lucunya, sejak 2024 seorang teman sudah berusaha memperkenalkan kami, tetapi berkali-kali kami sama-sama menolak.",
+  },
+  {
+    year: "Januari 2026",
+    title: "Pertemuan Pertama",
+    description:
+      "Kami pertama kali dipertemukan di RS Mitra Keluarga, dalam keadaan yang tak pernah kami bayangkan. Until destiny brought us together. Dari pertemuan sederhana, tumbuh rasa nyaman yang perlahan berubah menjadi cinta.",
+  },
+  {
+    year: "Juni 2026",
+    title: "Lamaran",
+    description:
+      "Kami memutuskan untuk melangkah lebih serius melalui sebuah lamaran.",
+  },
+  {
+    year: "Januari 2027",
+    title: "Pernikahan",
+    description:
+      "Tepat satu tahun sejak pertemuan pertama, kami memilih untuk mengikat janji dalam pernikahan.",
+  },
+];
 
 export const gallery: GalleryItem[] = galleryPhotos;
 
-// Contoh: { id: "bca", bank: "BCA", accountNumber: "...", accountName: "..." }
-export const bankAccounts: BankAccount[] = [];
+/** `accountName` sebaiknya sama persis dengan nama di rekening. */
+export const bankAccounts: BankAccount[] = [
+  { id: "bca-hendi", bank: "BCA", accountNumber: "4880015431", accountName: "Hendi" },
+  { id: "bri-hendi", bank: "BRI", accountNumber: "065801015491506", accountName: "Hendi" },
+  { id: "bca-dina", bank: "BCA", accountNumber: "3770402416", accountName: "Dina Lerianti" },
+];
 
 // Contoh: { id: "dana", provider: "DANA", number: "...", accountName: "..." }
 export const eWallets: EWallet[] = [];
