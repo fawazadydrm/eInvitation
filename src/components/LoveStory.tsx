@@ -16,6 +16,8 @@ import { cn } from "@/lib/utils";
  * alignment stays robust regardless of text length.
  */
 export function LoveStory() {
+  if (loveStory.length === 0) return null;
+
   return (
     <section className="relative bg-forest py-20">
       <SectionHeading

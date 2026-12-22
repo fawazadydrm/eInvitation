@@ -16,6 +16,11 @@ import type { BankAccount, EWallet } from "@/lib/types";
  * delivery address.
  */
 export function GiftSection() {
+  const hasBank = bankAccounts.length > 0;
+  const hasWallet = eWallets.length > 0;
+  const hasAddress = Boolean(giftAddress.address);
+  if (!hasBank && !hasWallet && !hasAddress) return null;
+
   return (
     <section id="hadiah" className="section">
       <SectionHeading
@@ -32,7 +37,7 @@ export function GiftSection() {
         className="mt-14 space-y-10"
       >
         {/* Bank accounts */}
-        <div>
+        <div hidden={!hasBank}>
           <motion.h3
             variants={fadeUp}
             className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60"
@@ -48,7 +53,7 @@ export function GiftSection() {
         </div>
 
         {/* E-wallets */}
-        <div>
+        <div hidden={!hasWallet}>
           <motion.h3
             variants={fadeUp}
             className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60"
@@ -64,7 +69,7 @@ export function GiftSection() {
         </div>
 
         {/* Physical gift address */}
-        <motion.div variants={fadeUp} className="card">
+        <motion.div variants={fadeUp} className="card" hidden={!hasAddress}>
           <h3 className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60">
             <Gift className="h-4 w-4 text-gold-dark" aria-hidden />
             Kirim Hadiah

@@ -22,7 +22,8 @@ export function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover opacity-30"
+        placeholder="blur"
+        className="object-cover object-[center_80%] opacity-30"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/80 via-forest/70 to-forest-dark/95" />
 
