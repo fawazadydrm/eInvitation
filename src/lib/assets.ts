@@ -3,7 +3,6 @@
  * (alias `@assets`). Untuk mengganti foto, timpa file di folder itu dengan
  * nama yang sama, atau ubah import di bawah.
  */
-import backgroundCover from "@assets/background-cover.jpeg";
 import mempelai from "@assets/mempelai.jpeg";
 import kolase1 from "@assets/kolase-1.jpeg";
 import kolase2 from "@assets/kolase-2.jpeg";
@@ -20,9 +19,35 @@ import kolase12 from "@assets/kolase-12.jpeg";
 import kolase13 from "@assets/kolase-13.jpeg";
 import kolase14 from "@assets/kolase-14.jpeg";
 
+import type { StaticImageData } from "next/image";
 import type { GalleryItem } from "./types";
 
-export { backgroundCover, mempelai };
+export { mempelai };
+
+/**
+ * Foto slideshow cover: semua file `background-cover`, `background-cover1`,
+ * `background-cover2`, dst. (jpg/jpeg/png/webp) di folder `assets gambar/`
+ * otomatis ikut, berurutan menurut angkanya. Tidak perlu mengubah kode.
+ */
+type AssetContext = {
+  keys(): string[];
+  (key: string): { default: StaticImageData };
+};
+declare const require: {
+  context(dir: string, recursive: boolean, filter: RegExp): AssetContext;
+};
+
+const covers = require.context(
+  "../../assets gambar",
+  false,
+  /^\.\/background-cover\d*\.(jpe?g|png|webp)$/i,
+);
+const coverNumber = (key: string) => Number(key.match(/(\d*)\.\w+$/)?.[1] || 0);
+
+export const coverPhotos: StaticImageData[] = covers
+  .keys()
+  .sort((x, y) => coverNumber(x) - coverNumber(y))
+  .map((key) => covers(key).default);
 
 /** Urutan tampil di galeri. */
 export const galleryPhotos: GalleryItem[] = [

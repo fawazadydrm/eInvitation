@@ -80,8 +80,9 @@ export function GiftSection() {
             {giftAddress.address}
           </p>
           <CopyButton
-            value={`${giftAddress.recipient}, ${giftAddress.address}`}
+            value={giftAddress.address}
             label="Salin Alamat"
+            successMessage="Alamat berhasil disalin!"
             className="btn-outline mt-5 py-2.5 text-xs"
           />
         </motion.div>
@@ -142,16 +143,18 @@ function CopyButton({
   value,
   label,
   className,
+  successMessage = "Nomor rekening berhasil disalin!",
 }: {
   value: string;
   label: string;
   className?: string;
+  successMessage?: string;
 }) {
   const copy = useCopy();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    const ok = await copy(value, "Nomor rekening berhasil disalin!");
+    const ok = await copy(value, successMessage);
     if (!ok) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);

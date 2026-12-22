@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { MailOpen } from "lucide-react";
 
+import { CoverSlideshow } from "@/components/CoverSlideshow";
 import { couple, cover, countdownTarget } from "@/lib/config";
 import { easeOutSoft } from "@/lib/motion";
 import { formatLongDate } from "@/lib/utils";
@@ -42,16 +42,8 @@ export function Cover({
         Portrait (HP): satu layar penuh, teks di area langit, pasangan terlihat di bawah.
         Landscape (laptop): foto di separuh kanan, teks di separuh kiri.
       */}
-      <div className="fixed inset-0 landscape:left-1/2">
-        <Image
-          src={cover.background}
-          alt=""
-          fill
-          priority
-          placeholder="blur"
-          sizes="(orientation: landscape) 50vw, 100vw"
-          className="object-cover object-[center_85%]"
-        />
+      <div className="fixed inset-0 overflow-hidden landscape:left-1/2">
+        <CoverSlideshow slides={cover.slides} />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,45,38,0.92)_0%,rgba(31,45,38,0.72)_45%,rgba(31,45,38,0.15)_66%,rgba(31,45,38,0)_100%)] landscape:bg-[linear-gradient(to_right,#1F2D26_0%,rgba(31,45,38,0.7)_10%,rgba(31,45,38,0.35)_22%,rgba(31,45,38,0.12)_34%,rgba(31,45,38,0)_48%)]" />
       </div>
 

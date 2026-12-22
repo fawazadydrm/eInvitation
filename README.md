@@ -101,8 +101,10 @@ tujuan tombol cadangan "Kirim via WhatsApp" (format `62812...`, tanpa `+`).
 Semua foto ada di folder **`assets gambar/`** dan didaftarkan di
 `src/lib/assets.ts`. Untuk mengganti foto, timpa file dengan nama yang sama.
 
-E-wallet, alamat hadiah, dan nomor WhatsApp masih kosong
-di `config.ts`; bagiannya tersembunyi sampai diisi.
+Untuk slideshow cover, taruh `background-cover1`, `background-cover2`, dst. di
+folder yang sama (restart `npm run dev` kalau belum muncul).
+
+E-wallet dan nomor WhatsApp masih kosong di `config.ts`; bagiannya tersembunyi sampai diisi.
 
 ### 2. Environment variables (`.env.local`)
 

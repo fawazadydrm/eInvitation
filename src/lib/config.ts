@@ -1,4 +1,4 @@
-import { backgroundCover, galleryPhotos, mempelai } from "./assets";
+import { coverPhotos, galleryPhotos, mempelai } from "./assets";
 import type {
   BankAccount,
   EWallet,
@@ -46,7 +46,10 @@ export const couplePhoto = mempelai;
 
 /** Cover / hero imagery and the opening quote. */
 export const cover = {
-  background: backgroundCover,
+  /** Foto pertama; dipakai juga oleh hero. */
+  background: coverPhotos[0],
+  /** Semua foto slideshow cover. */
+  slides: coverPhotos,
   quote:
     '"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati."',
   quoteSource: "QS. Ar-Rum: 21",
@@ -145,7 +148,8 @@ export const eWallets: EWallet[] = [];
 /** Alamat kirim hadiah; isi `address` untuk menampilkannya. */
 export const giftAddress = {
   recipient: "Hendi & Dina",
-  address: "",
+  address:
+    "Cluster Zen Parkview Boulevard No 86, Perumahan Park Serpong, Kelurahan Curug Wetan, Curug, Kab. Tangerang, Banten, ID 15810",
 };
 
 /**
