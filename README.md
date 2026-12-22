@@ -68,6 +68,7 @@ eInvitation/
    ├─ hooks/  useGuest · useCountdown · useScrollLock · useCopy
    └─ lib/
        config.ts        # 👈 SEMUA konten undangan
+       assets.ts        # daftar foto dari folder "assets gambar/"
        supabase.ts      # browser client
        guests.ts        # RPC get_guest / mark_guest_opened
        rsvp.ts          # RPC submit_rsvp (RSVP + ucapan, satu transaksi)
@@ -97,9 +98,13 @@ Semua konten ada di **`src/lib/config.ts`** — nama, tanggal, venue, love story
 galeri, nomor rekening, dan quote penutup. Termasuk `contact.whatsapp`, nomor
 tujuan tombol cadangan "Kirim via WhatsApp" (format `62812...`, tanpa `+`).
 
-Ganti gambar `https://picsum.photos/...` dengan foto sendiri: taruh di
-`public/images/` dan pakai `/images/foto.jpg` (lalu hapus `remotePatterns` di
-`next.config.mjs`).
+Semua foto ada di folder **`assets gambar/`** dan didaftarkan di
+`src/lib/assets.ts`. Untuk mengganti foto, timpa file dengan nama yang sama.
+
+Untuk slideshow cover, taruh `background-cover1`, `background-cover2`, dst. di
+folder yang sama (restart `npm run dev` kalau belum muncul).
+
+E-wallet dan nomor WhatsApp masih kosong di `config.ts`; bagiannya tersembunyi sampai diisi.
 
 ### 2. Environment variables (`.env.local`)
 

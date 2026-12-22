@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 /**
  * Shared domain types for the invitation.
  */
@@ -39,20 +41,14 @@ export interface RsvpInput {
 export interface Person {
   /** Short label used for the "The Groom" / "The Bride" heading. */
   role: string;
-  /**
-   * Nama lengkap, mis. "Hendi Setiawan".
-   * Kosongkan ("") kalau tidak perlu baris ini — barisnya akan tampil kosong.
-   */
+  /** Nama yang tampil besar di bagian mempelai. */
   fullName: string;
-  /** Nickname shown in large display type. */
+  /** Nama pendek untuk judul (cover, hero, footer). */
   nickname: string;
-  /** Optional one-line bio. */
-  bio: string;
-  photo: string;
-  /** Child-order line, e.g. "Putra pertama dari". */
+  /** Urutan anak, mis. "Putra ke-5 dari". */
   childOrder: string;
-  /** Parents line. */
-  parents: string;
+  father: string;
+  mother: string;
   instagram?: {
     handle: string;
     url: string;
@@ -85,9 +81,7 @@ export interface StoryMilestone {
 }
 
 export interface GalleryItem {
-  src: string;
-  width: number;
-  height: number;
+  src: StaticImageData;
   alt: string;
 }
 

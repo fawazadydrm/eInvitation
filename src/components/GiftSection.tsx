@@ -16,6 +16,11 @@ import type { BankAccount, EWallet } from "@/lib/types";
  * delivery address.
  */
 export function GiftSection() {
+  const hasBank = bankAccounts.length > 0;
+  const hasWallet = eWallets.length > 0;
+  const hasAddress = Boolean(giftAddress.address);
+  if (!hasBank && !hasWallet && !hasAddress) return null;
+
   return (
     <section id="hadiah" className="section">
       <SectionHeading
@@ -32,7 +37,7 @@ export function GiftSection() {
         className="mt-14 space-y-10"
       >
         {/* Bank accounts */}
-        <div>
+        <div hidden={!hasBank}>
           <motion.h3
             variants={fadeUp}
             className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60"
@@ -48,7 +53,7 @@ export function GiftSection() {
         </div>
 
         {/* E-wallets */}
-        <div>
+        <div hidden={!hasWallet}>
           <motion.h3
             variants={fadeUp}
             className="mb-5 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60"
@@ -64,7 +69,7 @@ export function GiftSection() {
         </div>
 
         {/* Physical gift address */}
-        <motion.div variants={fadeUp} className="card">
+        <motion.div variants={fadeUp} className="card" hidden={!hasAddress}>
           <h3 className="flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-charcoal/60">
             <Gift className="h-4 w-4 text-gold-dark" aria-hidden />
             Kirim Hadiah
@@ -75,8 +80,9 @@ export function GiftSection() {
             {giftAddress.address}
           </p>
           <CopyButton
-            value={`${giftAddress.recipient}, ${giftAddress.address}`}
+            value={giftAddress.address}
             label="Salin Alamat"
+            successMessage="Alamat berhasil disalin!"
             className="btn-outline mt-5 py-2.5 text-xs"
           />
         </motion.div>
@@ -137,16 +143,18 @@ function CopyButton({
   value,
   label,
   className,
+  successMessage = "Nomor rekening berhasil disalin!",
 }: {
   value: string;
   label: string;
   className?: string;
+  successMessage?: string;
 }) {
   const copy = useCopy();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    const ok = await copy(value, "Nomor rekening berhasil disalin!");
+    const ok = await copy(value, successMessage);
     if (!ok) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);

@@ -15,22 +15,15 @@ tamu. Keduanya cukup pakai paket gratis.
 Semua ada di **`src/lib/config.ts`**. Beberapa masih berisi konten contoh —
 kalau tidak diganti, tamu akan melihat data yang salah.
 
-| Status | Yang perlu diisi |
+| Status | Yang perlu diisi (kosong = bagiannya tersembunyi) |
 | --- | --- |
-| ⚠️ | `couple.groom.parents` / `couple.bride.parents` — masih `"Bapak [nama ayah] & Ibu [nama ibu]"` |
-| ⚠️ | `couple.*.fullName` — masih kosong `""`. Isi nama lengkap, atau biarkan kosong kalau tidak perlu |
-| ⚠️ | `couple.*.instagram` — masih dikomentari, isi username asli lalu hapus `//` |
-| ⚠️ | `bankAccounts[].accountName` & `.accountNumber` — masih contoh |
-| ⚠️ | `eWallets[].number` — masih contoh |
-| ⚠️ | `giftAddress.address` — masih contoh |
-| ⚠️ | `events[].start/end/dateLabel/timeLabel/venue/address/mapsQuery` — masih 20 Juni 2026, Bandung |
-| ⚠️ | `cover.background`, `couple.*.photo`, `gallery[]` — masih `picsum.photos` |
-| ⚠️ | `loveStory[]` — masih cerita contoh |
+| ⚠️ | `eWallets[]` (opsional) |
+| ⚠️ | `contact.whatsapp` |
+| ⚠️ | `couple.*.instagram` (opsional) |
 | ⚠️ | `public/audio/background.wav` — masih file senyap 3 detik |
 
-**Soal foto:** taruh file di `public/images/`, lalu ubah URL-nya jadi
-`/images/foto.jpg`. Setelah tidak ada lagi yang memakai `picsum.photos`, hapus
-`images.remotePatterns` di `next.config.mjs` supaya lebih rapi.
+**Soal foto:** semua foto diambil dari folder `assets gambar/` (lihat
+`src/lib/assets.ts`), jadi folder itu harus ikut di-commit.
 
 Cek cepat masih ada sisa konten contoh atau tidak:
 

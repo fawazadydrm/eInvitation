@@ -1,3 +1,4 @@
+import { coverPhotos, galleryPhotos, mempelai } from "./assets";
 import type {
   BankAccount,
   EWallet,
@@ -14,49 +15,41 @@ import type {
  *  Every piece of copy shown on the site lives here, so you never have to
  *  touch the components just to change a name, a date or an account number.
  *
- *  NOTE ON IMAGES: the demo points at https://picsum.photos placeholders so
- *  the layout renders out of the box. Drop your real photos into
- *  `public/images/` and swap the URLs for `/images/your-photo.jpg`.
+ *  Foto diambil dari folder `assets gambar/` (lihat `./assets.ts`).
+ *  Data acara & mempelai mengikuti `assets gambar/informasi.txt`.
  */
 
 export const couple = {
   groom: {
     role: "Mempelai Pria",
-    // Kosongkan kalau tidak perlu baris nama lengkap di kartu mempelai.
-    fullName: "",
+    fullName: "Hendi",
     nickname: "Hendi",
-    bio: "Putra sulung yang tumbuh besar di Bandung, pencinta kopi dan senja.",
-    photo: "https://picsum.photos/seed/groom-portrait/900/1100",
-    childOrder: "Putra pertama dari",
-    // ⚠️ GANTI dengan nama orang tua yang sebenarnya sebelum deploy.
-    parents: "Bapak [nama ayah] & Ibu [nama ibu]",
-    // ⚠️ Isi username Instagram Hendi, lalu hapus komentar ini.
-    // instagram: {
-    //   handle: "@hendi",
-    //   url: "https://instagram.com/hendi",
-    // },
+    childOrder: "Putra ke-5 dari",
+    father: "Bapak Tjho",
+    mother: "Ibu Lim Apo",
+    // instagram: { handle: "@...", url: "https://instagram.com/..." },
   } satisfies Person,
 
   bride: {
     role: "Mempelai Wanita",
-    fullName: "",
+    fullName: "Dina Lerianti",
     nickname: "Dina",
-    bio: "Anak bungsu yang mencintai buku, bunga, dan percakapan panjang.",
-    photo: "https://picsum.photos/seed/bride-portrait/900/1100",
-    childOrder: "Putri kedua dari",
-    // ⚠️ GANTI dengan nama orang tua yang sebenarnya sebelum deploy.
-    parents: "Bapak [nama ayah] & Ibu [nama ibu]",
-    // ⚠️ Isi username Instagram Dina, lalu hapus komentar ini.
-    // instagram: {
-    //   handle: "@dina",
-    //   url: "https://instagram.com/dina",
-    // },
+    childOrder: "Putri pertama dari",
+    father: "Bapak Dase Iyus Supardi",
+    mother: "Ibu Yeti Nurhayati",
+    // instagram: { handle: "@...", url: "https://instagram.com/..." },
   } satisfies Person,
 };
 
+/** Satu foto berdua untuk bagian mempelai. */
+export const couplePhoto = mempelai;
+
 /** Cover / hero imagery and the opening quote. */
 export const cover = {
-  background: "https://picsum.photos/seed/wedding-cover/1400/1800",
+  /** Foto pertama; dipakai juga oleh hero. */
+  background: coverPhotos[0],
+  /** Semua foto slideshow cover. */
+  slides: coverPhotos,
   quote:
     '"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati."',
   quoteSource: "QS. Ar-Rum: 21",
@@ -67,121 +60,104 @@ export const events: WeddingEvent[] = [
   {
     id: "akad",
     title: "Akad Nikah",
-    start: "2026-06-20T09:00:00+07:00",
-    end: "2026-06-20T11:00:00+07:00",
-    dateLabel: "Sabtu, 20 Juni 2026",
-    timeLabel: "09.00 - 11.00",
+    start: "2026-11-13T08:00:00+07:00",
+    // Jam selesai belum ditentukan; dipakai hanya untuk "Tambah ke Kalender".
+    end: "2026-11-13T10:00:00+07:00",
+    dateLabel: "Jumat, 13 November 2026",
+    timeLabel: "08.00 - selesai",
     timezone: "WIB",
-    venue: "Masjid Al-Ikhlas",
-    address: "Jl. Merdeka No. 45, Bandung, Jawa Barat 40115",
-    mapsQuery: "Masjid Al-Ikhlas Jl. Merdeka No. 45 Bandung",
+    venue: "Kp. Cimangkok",
+    address:
+      "Kp. Cimangkok RT 02 RW 04, Cimangkok, Kec. Sukalarang, Sukabumi, Jawa Barat",
+    mapsQuery: "Kp. Cimangkok RT 02 RW 04, Cimangkok, Sukalarang, Sukabumi",
   },
   {
     id: "resepsi",
     title: "Resepsi",
-    start: "2026-06-20T11:00:00+07:00",
-    end: "2026-06-20T14:00:00+07:00",
-    dateLabel: "Sabtu, 20 Juni 2026",
-    timeLabel: "11.00 - 14.00",
+    start: "2027-01-10T09:00:00+07:00",
+    // Jam selesai belum ditentukan; dipakai hanya untuk "Tambah ke Kalender".
+    end: "2027-01-10T13:00:00+07:00",
+    dateLabel: "Minggu, 10 Januari 2027",
+    timeLabel: "09.00 - selesai",
     timezone: "WIB",
-    venue: "Gedung Graha Asri",
-    address: "Jl. Sudirman No. 12, Bandung, Jawa Barat 40115",
-    mapsQuery: "Gedung Graha Asri Jl. Sudirman No. 12 Bandung",
+    venue: "Bumi Anwari",
+    address:
+      "Jl. Benteng Kidul No.99, Dayeuhluhur, Kec. Warudoyong, Kota Sukabumi, Jawa Barat 43291",
+    mapsQuery: "Bumi Anwari, Jl. Benteng Kidul No.99, Warudoyong, Sukabumi",
   },
 ];
 
+/** Acara utama: dipakai countdown, tanggal di cover, dan preview link. */
+export const mainEvent = events.find((e) => e.id === "resepsi") ?? events[0];
+export const countdownTarget = mainEvent.start;
+
 /**
- * The countdown targets the first ceremony.
- * Fall back to a fixed date if the list is ever empty.
+ * Bagian di bawah ini SENGAJA KOSONG karena datanya belum ada.
+ * Selama kosong, bagiannya tidak ditampilkan ke tamu.
  */
-export const countdownTarget = events[0]?.start ?? "2026-06-20T09:00:00+07:00";
+
+/** Kalimat pembuka (di bawah judul) dan penutup (di bawah timeline). */
+export const loveStoryIntro =
+  "Who would have thought that a story we once refused to begin would turn into a lifetime we choose to share?";
+
+export const loveStoryOutro = {
+  reflection:
+    "Ternyata, seseorang yang dulu tak pernah kami bayangkan justru menjadi seseorang yang paling kami syukuri kehadirannya.",
+  closing: "From two hearts that once said no, to two hearts choosing forever. 🤍",
+};
 
 export const loveStory: StoryMilestone[] = [
   {
-    year: "2019",
+    year: "2024",
+    title: "Sempat Menolak",
+    description:
+      "Lucunya, sejak 2024 seorang teman sudah berusaha memperkenalkan kami, tetapi berkali-kali kami sama-sama menolak.",
+  },
+  {
+    year: "Januari 2026",
     title: "Pertemuan Pertama",
     description:
-      "Kami dipertemukan di sebuah acara kampus. Obrolan singkat tentang buku ternyata menjadi awal dari segalanya.",
+      "Kami pertama kali dipertemukan di RS Mitra Keluarga, dalam keadaan yang tak pernah kami bayangkan. Until destiny brought us together. Dari pertemuan sederhana, tumbuh rasa nyaman yang perlahan berubah menjadi cinta.",
   },
   {
-    year: "2021",
-    title: "Mulai Menjalin",
-    description:
-      "Setelah dua tahun berteman, kami memutuskan untuk saling mengenal lebih serius dan menguatkan satu sama lain.",
-  },
-  {
-    year: "2023",
+    year: "Juni 2026",
     title: "Lamaran",
     description:
-      "Di hadapan kedua keluarga, kami mengikat janji untuk melanjutkan perjalanan ini menuju pernikahan.",
+      "Kami memutuskan untuk melangkah lebih serius melalui sebuah lamaran.",
   },
   {
-    year: "2026",
-    title: "Menuju Halal",
+    year: "Januari 2027",
+    title: "Pernikahan",
     description:
-      "Dengan menyebut nama Allah, kami melangkah ke babak baru sebagai suami dan istri.",
+      "Tepat satu tahun sejak pertemuan pertama, kami memilih untuk mengikat janji dalam pernikahan.",
   },
 ];
 
-export const gallery: GalleryItem[] = [
-  { src: "https://picsum.photos/seed/g1/900/1200", width: 900, height: 1200, alt: "Momen 1" },
-  { src: "https://picsum.photos/seed/g2/900/700", width: 900, height: 700, alt: "Momen 2" },
-  { src: "https://picsum.photos/seed/g3/900/1100", width: 900, height: 1100, alt: "Momen 3" },
-  { src: "https://picsum.photos/seed/g4/900/900", width: 900, height: 900, alt: "Momen 4" },
-  { src: "https://picsum.photos/seed/g5/900/1300", width: 900, height: 1300, alt: "Momen 5" },
-  { src: "https://picsum.photos/seed/g6/900/800", width: 900, height: 800, alt: "Momen 6" },
-];
+export const gallery: GalleryItem[] = galleryPhotos;
 
-/**
- * Rekening & e-wallet untuk angpao digital.
- * ⚠️ `accountName` harus SAMA PERSIS dengan nama pemilik rekening, karena tamu
- * akan melihatnya saat transfer. Nomor di bawah masih contoh.
- */
+/** `accountName` sebaiknya sama persis dengan nama di rekening. */
 export const bankAccounts: BankAccount[] = [
-  {
-    id: "bca",
-    bank: "BCA",
-    accountNumber: "1234567890",
-    accountName: "Hendi",
-  },
-  {
-    id: "mandiri",
-    bank: "Mandiri",
-    accountNumber: "9876543210",
-    accountName: "Dina",
-  },
+  { id: "bca-hendi", bank: "BCA", accountNumber: "4880015431", accountName: "Hendi" },
+  { id: "bri-hendi", bank: "BRI", accountNumber: "065801015491506", accountName: "Hendi" },
+  { id: "bca-dina", bank: "BCA", accountNumber: "3770402416", accountName: "Dina Lerianti" },
 ];
 
-export const eWallets: EWallet[] = [
-  {
-    id: "gopay",
-    provider: "GoPay",
-    number: "0812-3456-7890",
-    accountName: "Hendi",
-  },
-  {
-    id: "dana",
-    provider: "DANA",
-    number: "0856-7890-1234",
-    accountName: "Dina",
-  },
-];
+// Contoh: { id: "dana", provider: "DANA", number: "...", accountName: "..." }
+export const eWallets: EWallet[] = [];
 
-/** Physical gift delivery address. */
+/** Alamat kirim hadiah; isi `address` untuk menampilkannya. */
 export const giftAddress = {
   recipient: "Hendi & Dina",
-  address: "Jl. Kenanga No. 8, RT 04 / RW 02, Kec. Coblong, Bandung, Jawa Barat 40132",
+  address:
+    "Cluster Zen Parkview Boulevard No 86, Perumahan Park Serpong, Kelurahan Curug Wetan, Curug, Kab. Tangerang, Banten, ID 15810",
 };
 
 /**
- * Kontak untuk jalur cadangan kalau database sedang bermasalah.
- * Tamu yang gagal mengirim RSVP akan ditawari tombol "Kirim via WhatsApp"
- * yang mengarah ke nomor ini (bukan link WhatsApp pribadi tamu).
- *
- * ⚠️ Format internasional TANPA "+" dan tanpa spasi, mis. 6281234567890.
+ * Nomor WhatsApp cadangan kalau database bermasalah.
+ * Format internasional tanpa "+", mis. 62812xxxxxxxx. Kosong = tombol disembunyikan.
  */
 export const contact = {
-  whatsapp: "6281234567890",
+  whatsapp: "",
   whatsappName: "Hendi",
 };
 

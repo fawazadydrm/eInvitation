@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 
 import "./globals.css";
 import { AppToaster } from "@/components/AppToaster";
-import { couple, events } from "@/lib/config";
+import { couple, mainEvent } from "@/lib/config";
 
 /**
  * Self-hosted fonts (downloaded and served by Next.js at build time).
@@ -27,7 +27,7 @@ const COUPLE_NAMES = `${couple.groom.nickname} & ${couple.bride.nickname}`;
 
 const TITLE = `Undangan Pernikahan · ${COUPLE_NAMES}`;
 const DESCRIPTION = `Undangan pernikahan digital ${COUPLE_NAMES}. ${
-  events[0]?.dateLabel ?? ""
+  mainEvent.dateLabel
 }`;
 
 /**

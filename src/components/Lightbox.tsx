@@ -95,7 +95,7 @@ export function Lightbox({
 
           {/* Image */}
           <motion.div
-            key={current.src}
+            key={current.src.src}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
@@ -106,8 +106,6 @@ export function Lightbox({
             <Image
               src={current.src}
               alt={current.alt}
-              width={current.width}
-              height={current.height}
               sizes="90vw"
               className="mx-auto h-auto max-h-[85vh] w-auto rounded-xl object-contain"
             />
