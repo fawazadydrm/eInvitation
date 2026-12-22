@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { MailOpen } from "lucide-react";
 
-import { couple, cover } from "@/lib/config";
+import { CoverSlideshow } from "@/components/CoverSlideshow";
+import { couple, cover, countdownTarget } from "@/lib/config";
 import { easeOutSoft } from "@/lib/motion";
 import { formatLongDate } from "@/lib/utils";
-import { countdownTarget } from "@/lib/config";
 
 /**
  * Cover / Hero lock screen.
@@ -34,29 +33,28 @@ export function Cover({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-forest-dark"
+      className="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-forest-dark"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.05, transition: { duration: 0.9, ease: easeOutSoft } }}
     >
-      {/* Background photo + gradient scrim for text legibility. */}
-      <Image
-        src={cover.background}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover opacity-45"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/85 via-forest/70 to-forest-dark/95" />
+      {/*
+        Foto latar mengisi penuh tanpa gepeng (object-cover).
+        Portrait (HP): satu layar penuh, teks di area langit, pasangan terlihat di bawah.
+        Landscape (laptop): foto di separuh kanan, teks di separuh kiri.
+      */}
+      <div className="fixed inset-0 overflow-hidden landscape:left-1/2">
+        <CoverSlideshow slides={cover.slides} />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,45,38,0.92)_0%,rgba(31,45,38,0.72)_45%,rgba(31,45,38,0.15)_66%,rgba(31,45,38,0)_100%)] landscape:bg-[linear-gradient(to_right,#1F2D26_0%,rgba(31,45,38,0.7)_10%,rgba(31,45,38,0.35)_22%,rgba(31,45,38,0.12)_34%,rgba(31,45,38,0)_48%)]" />
+      </div>
 
       {/* Decorative gold frame. */}
-      <div className="pointer-events-none absolute inset-4 rounded-[2rem] border border-gold/25 sm:inset-6" />
+      <div className="pointer-events-none fixed inset-4 rounded-[2rem] border border-gold/25 sm:inset-6" />
 
       <motion.div
         variants={container}
         initial="hidden"
         animate="visible"
-        className="relative z-10 flex w-full max-w-md flex-col items-center px-8 text-center text-cream"
+        className="relative z-10 mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-start px-8 pb-10 pt-[7vh] text-center text-cream landscape:ml-0 landscape:w-1/2 landscape:max-w-none landscape:justify-center landscape:py-10"
       >
         <motion.p
           variants={item}
@@ -78,7 +76,7 @@ export function Cover({
           {formatLongDate(countdownTarget)}
         </motion.p>
 
-        <motion.div variants={item} className="my-8 h-px w-24 bg-gold/50" />
+        <motion.div variants={item} className="my-5 h-px shrink-0 w-24 bg-gold/50" />
 
         {/* Dynamic guest block, driven by the ?to= URL parameter. */}
         <motion.div variants={item} className="w-full">
@@ -94,13 +92,13 @@ export function Cover({
           onClick={onOpen}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="btn-gold mt-9 px-8 py-3.5 text-sm font-semibold shadow-xl shadow-gold/20"
+          className="btn-gold mt-6 shrink-0 px-8 py-3.5 text-sm font-semibold shadow-xl shadow-gold/20"
         >
           <MailOpen className="h-4 w-4" aria-hidden />
           Buka Undangan
         </motion.button>
 
-        <motion.p variants={item} className="mt-5 text-[0.65rem] text-cream/50">
+        <motion.p variants={item} className="mt-3 text-[0.65rem] text-cream/70">
           Mohon maaf apabila ada kesalahan penulisan nama dan gelar
         </motion.p>
       </motion.div>

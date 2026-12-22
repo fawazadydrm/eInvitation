@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 
 import { SectionHeading } from "@/components/SectionHeading";
-import { loveStory } from "@/lib/config";
+import { loveStory, loveStoryIntro, loveStoryOutro } from "@/lib/config";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -16,13 +16,15 @@ import { cn } from "@/lib/utils";
  * alignment stays robust regardless of text length.
  */
 export function LoveStory() {
+  if (loveStory.length === 0) return null;
+
   return (
     <section className="relative bg-forest py-20">
       <SectionHeading
         tone="light"
         eyebrow="Our Journey"
         title="Love Story"
-        subtitle="Setiap perjalanan memiliki cerita. Ini adalah cerita kami."
+        subtitle={loveStoryIntro}
       />
 
       <motion.ol
@@ -72,6 +74,22 @@ export function LoveStory() {
           );
         })}
       </motion.ol>
+
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="mx-auto mt-14 max-w-xl px-6 text-center"
+      >
+        <div className="divider mb-6" />
+        <p className="text-sm leading-relaxed text-cream/80 sm:text-base">
+          {loveStoryOutro.reflection}
+        </p>
+        <p className="mt-5 font-serif text-xl italic leading-relaxed text-gold-light">
+          {loveStoryOutro.closing}
+        </p>
+      </motion.div>
     </section>
   );
 }

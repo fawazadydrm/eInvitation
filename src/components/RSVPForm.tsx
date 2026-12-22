@@ -109,7 +109,7 @@ export function RSVPForm({
       setForm((prev) => ({ ...prev, message: "", guestCount: 1 }));
     } catch (error) {
       console.error(error);
-      toast.error("Gagal mengirim. Silakan coba lagi atau kirim via WhatsApp.");
+      toast.error("Gagal mengirim. Silakan coba lagi.");
       setSubmitFailed(true);
     } finally {
       setIsSubmitting(false);
@@ -234,7 +234,7 @@ export function RSVPForm({
       </button>
 
       {/* Fallback: backend sedang bermasalah, tawarkan jalur WhatsApp. */}
-      {submitFailed ? (
+      {submitFailed && contact.whatsapp ? (
         <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
           <p className="flex items-center gap-2 text-sm font-medium text-amber-900">
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />

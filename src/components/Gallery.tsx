@@ -13,8 +13,8 @@ import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
 /**
  * Photo gallery: responsive CSS-columns masonry grid with a lightbox.
  *
- * CSS columns give a true masonry flow with natural image heights, so each
- * `Image` keeps its intrinsic width/height from the config.
+ * CSS columns give a true masonry flow with natural image heights, taken
+ * from the static imports in `@/lib/assets`.
  */
 export function Gallery() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -31,12 +31,12 @@ export function Gallery() {
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
-        viewport={viewportOnce}
+        viewport={{ once: true, amount: 0.05 }}
         className="mt-14 columns-2 gap-3 sm:gap-4 lg:columns-3"
       >
         {gallery.map((item, index) => (
           <motion.button
-            key={item.src}
+            key={item.src.src}
             type="button"
             variants={fadeUp}
             onClick={() => setOpenIndex(index)}
@@ -46,8 +46,7 @@ export function Gallery() {
             <Image
               src={item.src}
               alt={item.alt}
-              width={item.width}
-              height={item.height}
+              placeholder="blur"
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 320px"
               className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />

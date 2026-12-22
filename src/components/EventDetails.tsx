@@ -30,8 +30,9 @@ export function EventDetails() {
         subtitle="Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan resepsi pernikahan kami."
       />
 
-      {/* Countdown to the first ceremony. */}
+      {/* Countdown ke acara utama (resepsi). */}
       <div className="mx-auto mt-12 max-w-2xl">
+        <p className="eyebrow mb-4 text-center">Menuju Resepsi</p>
         <Countdown targetIso={countdownTarget} />
       </div>
 
