@@ -59,7 +59,7 @@ export function MusicPlayer({ autoPlay }: { autoPlay: boolean }) {
   return (
     <>
       {/* Loop forever, never preload more than needed. */}
-      <audio ref={audioRef} src="/audio/background.wav" loop preload="none" />
+      <audio ref={audioRef} src="/audio/riskitall.mp3" loop preload="none" />
 
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
         {/* Mute / unmute toggle. */}
