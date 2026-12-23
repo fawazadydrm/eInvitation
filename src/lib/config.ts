@@ -25,7 +25,7 @@ export const couple = {
     fullName: "Hendi",
     nickname: "Hendi",
     childOrder: "Putra ke-5 dari",
-    father: "Bapak Tjho",
+    father: "Alm Bapak Tjho Thiam Hock",
     mother: "Ibu Lim Apo",
     // instagram: { handle: "@...", url: "https://instagram.com/..." },
   } satisfies Person,
